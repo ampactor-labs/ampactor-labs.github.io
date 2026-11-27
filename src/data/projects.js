@@ -10,7 +10,7 @@ const RAW_PROJECTS = [
   {
     id: "wasatch",
     title: "WASATCH SYMPHONY",
-    subtitle: "THE VALLEY AS LIVE MUSIC",
+    subtitle: "sounds of the valley",
     lang: "Rust/TS",
     // The lake on its own page (--lake in wasatch's styles).
     color: "#2ec4b6",
@@ -19,7 +19,7 @@ const RAW_PROJECTS = [
     live: "https://ampactor.dev/wasatch/",
     desc: "A web app that plays the Salt Lake valley live as music, from its trains, buses, planes, weather, air and seismometers. A Rust engine compiled to WebAssembly composes and renders every bar on the browser's audio thread, and every phone plays the same bar at the same moment, about 90 seconds behind the valley. A small Node server seals the realtime feeds into 30-second windows that every phone reads alike. The page is TypeScript and hand-drawn SVG.",
     tags: ["live-data", "generative", "wasm", "determinism"],
-    tagline: "EVERY TRAIN RINGS A BELL",
+    tagline: "the lake is low",
     outcome:
       "A web app that plays the Salt Lake valley live as music, from its trains, buses, planes, weather, air and seismometers.",
     highlights: [
@@ -46,7 +46,7 @@ const RAW_PROJECTS = [
   {
     id: "mentl",
     title: "MENTL",
-    subtitle: "SELF-HOSTING COMPILER",
+    subtitle: "a programming language",
     lang: "Mentl/WASM",
     color: "#E0FF00",
     icon: "☀",
@@ -58,7 +58,7 @@ const RAW_PROJECTS = [
     live: "https://space.ampactor.dev/",
     desc: "A programming language whose compiler proves the rules written into the code, and refuses to build a version that breaks one.",
     tags: ["compiler", "effects", "self-hosting", "wasm"],
-    tagline: "A BROKEN RULE WON'T BUILD",
+    tagline: "under construction",
     outcome:
       "A programming language whose compiler proves the rules written into the code, and refuses to build a version that breaks one.",
     // examples/hello/five.mn from Mentl's repo, copied as it stands: the
@@ -114,7 +114,7 @@ fn main() = {
   {
     id: "sonido",
     title: "SONIDO",
-    subtitle: "CROSS-PLATFORM DSP KERNEL",
+    subtitle: "cross-platform DSP framework",
     lang: "Rust",
     color: "#00E5FF",
     icon: "♫",
@@ -122,7 +122,7 @@ fn main() = {
     live: "https://ampactor.dev/sonido",
     desc: "Sonido runs the same DSP kernel on a desktop DAW and a 480 MHz Cortex-M7 microcontroller. To fit the bare-metal constraints, the architecture drops the heap and dynamic trait dispatch entirely. Audio routing happens through a DAG that analyzes buffer liveness at compile time, recycling memory in place. This strict no_std boundary allows 36 audio effects to compile directly to CLAP plugins or hardware firmware.",
     tags: ["dsp", "clap", "embedded", "no_std"],
-    tagline: "DESKTOP AND BARE METAL. SAME CODE.",
+    tagline: "runs anywhere",
     outcome:
       "Write audio code once; run it unchanged on a desktop plugin and a $30 microcontroller.",
     highlights: [
@@ -143,7 +143,7 @@ fn main() = {
   {
     id: "hum",
     title: "HUM",
-    subtitle: "GRID FREQUENCY FROM A GUITAR PICKUP",
+    subtitle: "the sound of the western grid",
     lang: "Rust/Mentl",
     color: "#1C9DB8",
     icon: "⏦",
@@ -154,7 +154,7 @@ fn main() = {
     live: "https://ampactor.dev/hum/",
     desc: "HUM reads the power grid's frequency from the 60 Hz hum that a guitar pickup hears in a room's wiring, to a thousandth of a hertz, with an estimator built into sonido. A model of a Torus Station, built from Torus's published figures (a 100 kW flywheel and a 300 kW battery), decides what to do with each reading: the battery carries the building through the rush hour marked in EIA's hourly demand data, and the flywheel pushes when the frequency falls fast. The controller is written in Mentl, and the compiler proves the decision never reaches the network, a file or the clock, never allocates memory and never stops with an error. A copy with one price lookup added inside the decision does not build. Built during Hard Tech Week 2026 in Salt Lake City.",
     tags: ["grid", "dsp", "effects", "hackathon"],
-    tagline: "PLUG IN A GUITAR, READ THE GRID",
+    tagline: "you can hear it with a guitar pickup!",
     outcome:
       "Reads the power grid's frequency through a guitar pickup and drives a model of a Torus Station with a controller its compiler proves can't reach the network.",
     highlights: [
@@ -175,7 +175,7 @@ fn main() = {
   {
     id: "turbosort",
     title: "TURBOSORT",
-    subtitle: "SIMD-ACCELERATED RADIX SORT",
+    subtitle: "SIMD-accelerated RADIX sort",
     lang: "Rust",
     color: "#FF6B35",
     icon: "⚡",
@@ -186,7 +186,7 @@ fn main() = {
     github: "https://github.com/ampactor-labs/turbosort",
     desc: "Turbosort accelerates sorting by reading the host CPUID at runtime and dispatching to AVX2 sorting networks for small arrays or an LSD radix sort for large ones. It covers all ten primitive Rust number types, builds without the standard library (AVX2 detection needs the std feature), and uses no FFI and no nightly compiler. Benchmarked against std and voracious with full criterion runs: 3.2× over std on f32 at 1M elements, 3.7× with the parallel feature at 10M. A perf sweep out to 100M keys shows the lead widening rather than collapsing, because radix holds a flat instruction count per key while pdqsort's grows with log n. The README publishes the losses too; large random u64 still goes to voracious.",
     tags: ["algorithms", "simd", "performance", "no_std"],
-    tagline: "FASTER THAN STD",
+    tagline: "pretty darn fast",
     outcome:
       "A Rust sort that runs 2.2–3.2× faster than the standard library from 1M to 100M keys, using SIMD and radix sorting. Published on crates.io; the README includes the flamegraphs and the benchmarks it loses.",
     highlights: [
@@ -207,7 +207,7 @@ fn main() = {
   {
     id: "two-top",
     title: "2-TOP",
-    subtitle: "ROLLBACK NETCODE BRAWLER",
+    subtitle: "1V1 mobile brawler",
     lang: "Rust/Bevy",
     color: "#ff4466",
     icon: "⚔",
@@ -220,7 +220,7 @@ fn main() = {
     github: "https://github.com/ampactor-labs/two-top",
     desc: "2-Top uses rollback netcode to keep a mobile brawler synchronized across iOS, Android, and the web. Because floating-point math diverges across architectures, the engine relies strictly on fixed-point arithmetic. A continuous integration matrix tests this determinism across platforms, ensuring the simulation produces identical state everywhere. This stability allows the custom replay codec to scrub through matches frame by frame.",
     tags: ["netcode", "determinism", "ecs", "mobile"],
-    tagline: "DETERMINISTIC ACROSS PLATFORMS",
+    tagline: "deterministic rollback-netcode",
     outcome:
       "An online fighting game that stays in sync across phones, using deterministic rollback netcode.",
     highlights: [
@@ -241,14 +241,14 @@ fn main() = {
   {
     id: "clob",
     title: "CLOB",
-    subtitle: "TERNARY LANGUAGE MODEL",
+    subtitle: "a ternary language model",
     lang: "Rust",
     color: "#00ff9c",
     icon: "∴",
     github: "https://github.com/ampactor-labs/clob",
     desc: "Clob bets that intelligence is compression efficiency per joule. A ternary recurrent kernel streams text on a laptop CPU while a crystallization loop distills prediction errors into compiled ternary modules; the compile path lowers ternary matrices to native x86-64, with no GPU anywhere in the loop. Every run writes a manifest recording the seed, git commit, and input hashes, so every result is auditable. The core is still untrained; the first real run crystallized zero modules, so training the recurrent core is the current track.",
     tags: ["ternary", "ml", "energy", "codegen"],
-    tagline: "THREE NUMBERS AND A LAPTOP",
+    tagline: "it's... stiff.",
     outcome:
       "A ternary AI kernel that compiles what it learns into native machine code, on a laptop CPU. In development.",
     highlights: [
@@ -269,7 +269,7 @@ fn main() = {
   {
     id: "tokensafe",
     title: "TOKENSAFE + SCRY",
-    subtitle: "SOLANA SECURITY SCANNER",
+    subtitle: "solana security scanner",
     lang: "TypeScript/Rust",
     color: "#ff44aa",
     icon: "◈",
@@ -277,7 +277,7 @@ fn main() = {
     live: "https://scry-production.up.railway.app",
     desc: "TokenSafe scores Solana tokens using only on-chain RPC data from Helius, avoiding machine learning or third-party oracles. It runs nine specific checks to detect state deltas and common exploit patterns. Access is gated by x402 micropayments, where a $0.02 payment serves as the authentication token, removing the need for API keys. Scry wraps this kernel, providing a web interface and a Telegram bot for end users.",
     tags: ["solana", "security", "deployed", "x402"],
-    tagline: "CHECKS THE CHAIN FOR RUGS",
+    tagline: "checks for rug-ability",
     outcome:
       "Scores Solana tokens for rug-pull risk from on-chain data. Live in production and paid per request with x402 micropayments.",
     highlights: [
@@ -298,14 +298,14 @@ fn main() = {
   {
     id: "landed",
     title: "LANDED",
-    subtitle: "SOLANA EXECUTION GATEWAY",
+    subtitle: "solana execution gateway",
     lang: "Rust",
     color: "#14F195",
     icon: "🛬",
     github: "https://github.com/ampactor-labs/landed",
     desc: "Landed runs one Solana transaction at a time through four timed stages: assemble a message on a fresh blockhash, gate it, submit it by plain RPC or as a Jito bundle, then track it to a landed slot. What comes back says which of those happened and where the milliseconds went. The law is fail-closed. Gates read evidence gathered from live chain state, and if any of that evidence cannot be fetched, the transaction is rejected rather than submitted with the check skipped; the compute gate refuses even when the node simply declines to report consumption, because 'it fits the budget' and 'nobody told me' are different facts. It speaks JSON-RPC directly instead of depending on solana-client, which drags the whole RPC stack in to send one transaction and, in the stable 4.x line, resolves against a wincode version that will not compile with the one solana-sdk's own types implement.",
     tags: ["solana", "jito", "execution", "latency"],
-    tagline: "WON'T SEND WHAT IT CAN'T CHECK",
+    tagline: "a real double-checker",
     outcome:
       "A published Rust crate for landing Solana transactions. Its CI starts a real validator and sends live transactions on every push, which caught a bug before the first release.",
     highlights: [
@@ -326,7 +326,7 @@ fn main() = {
   {
     id: "perennials",
     title: "PERENNIALS",
-    subtitle: "CONSTRAINT-SPACE FIELD GUIDE",
+    subtitle: "plan your plants!",
     lang: "React/TS",
     color: "#8bbf6a",
     icon: "❦",
@@ -334,7 +334,7 @@ fn main() = {
     live: "https://ampactor.dev/perennials/",
     desc: 'Perennials searches about 8,800 useful plants by constraint instead of by name. One omnibox speaks the whole grammar: type wet, clay, nitrogen, or zone 6 and it offers back the matching constraint with a live count of what that would still reach. Picked constraints stack into a collapse trail that makes the narrowing visible, 8,799 to Wet 860 to Full shade 58 to Edible 34, every step counted and removable, the whole set encoded in the URL so any search is a link. A spot saves a real place\'s light, water, and soil under a name like "north bed" and re-applies it in one tap; Guild view stacks the same results the way a forest garden does, canopy down to roots. Every record is community data from Permapeople, with flower visitors from GloBI and bloom color from USDA PLANTS. None of it is authored.',
     tags: ["permaculture", "constraint-search", "offline", "pwa"],
-    tagline: "DESCRIBE THE SPOT, GET THE PLANTS",
+    tagline: "yards need work!",
     outcome:
       "Search 8,800 plants by growing conditions, such as wet soil, shade, zone 6 or edible. Installs as an app and works offline.",
     highlights: [
@@ -355,7 +355,7 @@ fn main() = {
   {
     id: "bits",
     title: "BITS",
-    subtitle: "PUPPET-SHOW INSTRUMENT",
+    subtitle: "puppet-show experiment",
     lang: "TS/React",
     color: "#3a86ff",
     icon: "✂",
@@ -363,7 +363,7 @@ fn main() = {
     live: "https://ampactor.dev/bits/",
     desc: "BITS is a puppet-show instrument for phones: record the audio first, cast puppets from photos or finger doodles, then perform in passes the way a musician overdubs, dragging one puppet while the audio and every earlier pass play back. Spring physics is the inbetweener; scissors split a puppet where you cut; a pinned mouth flaps with the voice track in spectral visemes classified straight from the PCM. Body passes drive puppets with your wrists via pose tracking. Every action lands in an append-only recipe that simulates bit-exact on a fixed-step grid, so preview and render agree. Everything runs on-device: WebCodecs encode, OPFS storage, no uploads, no accounts, no generated pixels.",
     tags: ["animation", "webcodecs", "on-device", "pwa"],
-    tagline: "PUT ON THE SHOW",
+    tagline: "maybe some day",
     outcome:
       "Make puppet shows on a phone by performing them: record the audio, add puppets, animate them in layers and export the result. Everything runs on the device.",
     highlights: [
@@ -384,7 +384,7 @@ fn main() = {
   {
     id: "noodles",
     title: "NOODLES",
-    subtitle: "MOBILE DAW",
+    subtitle: "musical idea machine",
     lang: "JS/Tone.js",
     color: "#e8b84b",
     icon: "♬",
@@ -392,7 +392,7 @@ fn main() = {
     live: "https://ampactor.dev/noodles",
     desc: "Noodles is a mobile-first browser DAW built in Ableton Live's idiom. It enforces scale-awareness across every surface: pick a key and scale and every note, chord, and bass line stays in key automatically. Harmony is stored as scale-degree indices so a key change transposes the whole song for free. Four tracks (harmony, drums, bass, melody) run through a Session clip grid and an Arrangement timeline with drag-move, edge-resize, split, and duplicate. The audio graph is Tone.js: detuned pads, filtered bass/lead synths, a synthesized drum kit, per-track channels with volume/pan/send, and a master limiter.",
     tags: ["daw", "tone.js", "mobile", "scale-aware"],
-    tagline: "CAN'T PLAY A WRONG NOTE",
+    tagline: "roll the dice!",
     outcome:
       "A music-making app for phones that keeps every note in key, so whatever you play sounds musical.",
     highlights: [
@@ -413,7 +413,7 @@ fn main() = {
   {
     id: "gauntlet",
     title: "THE GAUNTLET",
-    subtitle: "365-DAY HOLIDAY SURVIVAL CALENDAR",
+    subtitle: "holiday survival gauntlet",
     lang: "HTML/CSS/JS",
     color: "#ff7a29",
     icon: "🔥",
@@ -421,7 +421,7 @@ fn main() = {
     live: "https://ampactor.dev/gauntlet/",
     desc: "A year-long calendar of novelty holidays, with a heat rating for every observance. Check off the ones you actually celebrate, conquer each day, and bank your heat. Floating holidays land on their calendar dates; progress stays in the browser.",
     tags: ["calendar", "holidays", "vanilla-js", "local-storage"],
-    tagline: "OBSERVE THE HOLIDAYS. BANK THE HEAT.",
+    tagline: "just for fun",
     outcome:
       "A 365-day novelty-holiday gauntlet that tracks observed holidays and banked heat in your browser.",
     highlights: [
@@ -442,7 +442,7 @@ fn main() = {
   {
     id: "copycats",
     title: "COPYCATS",
-    subtitle: "REPLAY-GHOST PARTY RACER",
+    subtitle: "study of Ultimate Chicken Horse",
     lang: "Godot 4.7",
     color: "#fe8019",
     icon: "🐾",
@@ -450,7 +450,7 @@ fn main() = {
     live: "https://ampactor.dev/copycats/",
     desc: "Copycats is a party racer where every opponent is a replay: each run that reaches the dinner bowl comes back as a spectral copycat racing the next one. Each round you place one hazard, then run; swat your past selves with what you placed while still making dinner yourself. The simulation is pure integer math inside Godot: Q16.16 subunits, fixed 60 Hz ticks, its own RNG and no engine physics, so a replay is just an input log re-simulated bit for bit. COUCH mode passes one phone around 2-8 cats, then the whole round replays at once with swats credited by name. DESIGN.md aims it at async multiplayer for a group chat, built on deterministic replays instead of netcode.",
     tags: ["godot", "determinism", "replays", "party-game"],
-    tagline: "RACE YOUR OWN PAST LIVES",
+    tagline: "couch mode!",
     outcome:
       "Asynchronous multiplayer racing with no netcode: you race recordings of earlier runs. Plays in a phone browser with no install.",
     highlights: [
@@ -471,7 +471,7 @@ fn main() = {
   {
     id: "stoop",
     title: "STOOP",
-    subtitle: "A PRESS FOR A PERIODICAL",
+    subtitle: "a press for a periodical",
     lang: "JavaScript",
     color: "#FF3FA4",
     icon: "¶",
@@ -479,7 +479,7 @@ fn main() = {
     live: "https://ampactor.dev/stoop/",
     desc: "Stoop is a press for a periodical: a zine for the few people who already write to each other. They submit pieces, whoever has the desk this cycle assembles an issue, and the press lays it out and imposes it for paper, as a folded sheet, a stapled signature, or an exact PDF for a copy shop. Every issue stays on the shelf, and the file it hands on is the issue and a working press in one. It is one HTML file with no server, no accounts and no feed.",
     tags: ["zine", "print", "imposition", "local-first"],
-    tagline: "FOLD IT, LEAVE IT SOMEWHERE",
+    tagline: "tell your friends!",
     outcome:
       "Gather pieces from the people you write with, lay out an issue, and print it as a folded zine or an exact PDF for a copy shop.",
     highlights: [
@@ -500,7 +500,7 @@ fn main() = {
   {
     id: "understory",
     title: "UNDERSTORY",
-    subtitle: "LYRIC X-RAY",
+    subtitle: "lyric x-ray",
     lang: "JavaScript",
     color: "#7DC59F",
     icon: "⏚",
@@ -508,7 +508,7 @@ fn main() = {
     live: "https://ampactor.dev/understory/",
     desc: "Understory is a lyric x-ray for songwriters. Write or paste a lyric and it shows what is under the words: where the stresses fall, how each rhyme lands, how far each line floats from things you can touch, which of the seven senses it reaches, who is talking to whom, and which lines come back and what they land on each time. Below a ground line sits the understory, the one sentence the song never says, and its words light up if they surface in the lyric. There is no AI and no server: three public word lists and a page of rules run in the browser, and every mark opens a receipt showing exactly what it was computed from.",
     tags: ["lyrics", "songwriting", "prosody", "rhyme"],
-    tagline: "WHAT A SONG NEVER SAYS",
+    tagline: "the nitty gritty",
     outcome:
       "Paste song lyrics to see the stress patterns, rhymes and how concrete each line is, and whether the song names the subject it means to leave unsaid.",
     highlights: [
@@ -529,7 +529,7 @@ fn main() = {
   {
     id: "celezdial",
     title: "CELEZDIAL SELEKTA",
-    subtitle: "ZODIAC-MAPPED SYNTHESIZER",
+    subtitle: "the sound of your zodiac",
     lang: "React/Tone.js",
     color: "#9d7bff",
     icon: "☽",
@@ -537,7 +537,7 @@ fn main() = {
     live: "https://ampactor.dev/celezdial-selekta/",
     desc: "Celezdial Selekta maps the twelve zodiac signs to twelve voices on a chromatic keyboard. Each sign's pitch class comes from a chromatic-calendar scheme, and its microtuning follows Hans Cousto's planetary octave, detuning the voice by its ruling planet's deviation from 12-TET. The voices sum before a Chebyshev waveshaper, so the distortion generates sum and difference tones across the whole mix instead of per voice. A natal-chart mode reads two birth charts at once and sounds whichever signs each chart owns, so a sign both charts share plays its two tunings together.",
     tags: ["synthesis", "tone.js", "microtuning", "generative"],
-    tagline: "TWELVE SIGNS, TWELVE VOICES",
+    tagline: "try with a friend!",
     outcome:
       "An ambient synth you play by toggling zodiac signs, or by loading a birth chart and listening to it.",
     highlights: [
@@ -558,7 +558,7 @@ fn main() = {
   {
     id: "freestyle-engine",
     title: "FREESTYLE ENGINE",
-    subtitle: "FREESTYLE RAP PRACTICE",
+    subtitle: "freestyle rap practice engine",
     lang: "TypeScript",
     color: "#E9E7DC",
     icon: "🎤",
@@ -566,7 +566,7 @@ fn main() = {
     live: "https://ampactor.dev/freestyle-engine/",
     desc: "A local-first deliberate-practice instrument for freestyle rap. No accounts. No AI. The browser measures your performance, maintains a longitudinal skill model, and prescribes the next workout from evidence.",
     tags: ["freestyle", "rap", "practice", "phonology"],
-    tagline: "DRILLS WHATEVER YOU'RE WORST AT",
+    tagline: "shows you where you suck",
     outcome:
       "Freestyle rap over a beat in the browser. It measures each take for timing, rhyme chains and vocabulary, then suggests drills for the weakest area.",
     highlights: [
@@ -593,7 +593,7 @@ fn main() = {
   {
     id: "slot",
     title: "SLOT",
-    subtitle: "B♭ TRUMPET TUNING LATTICE",
+    subtitle: "B♭ trumpet tuning matrix",
     lang: "JavaScript",
     color: "#FFB000",
     icon: "🎺",
@@ -601,7 +601,7 @@ fn main() = {
     live: "https://ampactor.dev/slot/",
     desc: 'Every note a B♭ trumpet can play, laid out as the seven-by-seven table it actually is, with the two independent errors that add up inside each cell. Built for someone a week into a horn who has been told "low C♯ is sharp, kick the slide" and not told how far, or why, or what it costs everywhere else.',
     tags: ["trumpet", "intonation", "tuning", "fingering-chart"],
-    tagline: "49 CELLS, 9 EXACTLY TRUE",
+    tagline: "cause i'm a nerd",
     outcome:
       "Every fingering on a B♭ trumpet, how sharp or flat each one plays, and how far to move the slide to correct it. A live microphone mode checks your playing.",
     highlights: [
@@ -622,7 +622,7 @@ fn main() = {
   {
     id: "comma",
     title: "COMMA",
-    subtitle: "THE PYTHAGOREAN COMMA, PLAYED",
+    subtitle: "the pythagorean comma",
     lang: "JavaScript",
     color: "#63C4E0",
     icon: "≋",
@@ -634,7 +634,7 @@ fn main() = {
     live: "https://ampactor.dev/comma/",
     desc: "A web page that lets you hear the Pythagorean comma, then turns the piano's tuning errors into a reservoir computer and a storage register. Twelve pure fifths overshoot seven octaves by 23.46 cents; the piano's tuning spreads that gap and leaves every interval but the octave slightly off. Eleven oscillators run at those errors, 0.37 to 8.63 Hz, and only a linear readout is trained, which makes them a reservoir computer. The main page is one HTML file with no dependencies. Behind it, lab/ holds eight more pages that take the idea further. A Node script reruns the simulations to check 41 claims, and a browser script drives every page.",
     tags: ["tuning", "oscillators", "reservoir", "web-audio"],
-    tagline: "TWELVE FIFTHS, ONE LEFTOVER",
+    tagline: "watch out for the wolf!",
     outcome:
       "A web page that lets you hear the Pythagorean comma, then turns the piano's tuning errors into a reservoir computer and a storage register.",
     highlights: [
@@ -655,7 +655,7 @@ fn main() = {
   {
     id: "apapacho",
     title: "APAPACHO",
-    subtitle: "WORDS · FRASES · SEÑAS",
+    subtitle: "words · frases · seÑas",
     lang: "JavaScript",
     color: "#E08A4A",
     icon: "🫂",
@@ -666,7 +666,7 @@ fn main() = {
     // sentence, the first paragraph of Limitations).
     desc: 'A phone app that gives you three small daily reps: an English word, a Mexican Spanish phrase with its register, and a sign in American Sign Language (ASL). Register is the setting a phrase suits, from a family meal to the street. The app is one HTML file of plain JavaScript with the deck inlined; it installs to a home screen and works offline. It is named for apapachar, from a root in Nahuatl (the Aztec language), usually glossed "to cuddle" and folk-translated as "a hug with the soul."',
     tags: ["language", "spanish", "asl", "vocabulary"],
-    tagline: "THREE CARDS A DAY",
+    tagline: "get literate, be cultured",
     outcome:
       "A phone app that gives you three small daily reps: an English word, a Mexican Spanish phrase with its register, and a sign in American Sign Language (ASL).",
     highlights: [
