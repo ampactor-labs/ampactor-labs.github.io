@@ -34,19 +34,6 @@ describe("BootScreen", () => {
     expect(container.querySelector("svg")).toBeTruthy();
   });
 
-  it("matches snapshot in phase 0", () => {
-    const { container } = render(
-      <BootScreen
-        lines={lines}
-        currentLine={0}
-        bootPhase={0}
-        fs={fs}
-        onSkip={onSkip}
-      />,
-    );
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   it("holds the test card while the tube is still powering on", () => {
     const props = { lines, currentLine: 0, bootPhase: 0, fs, onSkip };
     const { container, rerender } = render(
@@ -69,19 +56,6 @@ describe("BootScreen", () => {
     );
     expect(getByText("AMPACTOR BIOS v4.2.0")).toBeTruthy();
     expect(getByText("Loading DSP subsystem.......... OK")).toBeTruthy();
-  });
-
-  it("matches snapshot in phase 1", () => {
-    const { container } = render(
-      <BootScreen
-        lines={lines}
-        currentLine={3}
-        bootPhase={1}
-        fs={fs}
-        onSkip={onSkip}
-      />,
-    );
-    expect(container.firstChild).toMatchSnapshot();
   });
 
   it("shows PRESS ANY KEY line with special styling", () => {

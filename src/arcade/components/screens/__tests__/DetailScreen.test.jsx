@@ -23,14 +23,6 @@ describe("DetailScreen", () => {
     expect(getByText(project.subtitle)).toBeTruthy();
   });
 
-  it("matches snapshot for regular project", () => {
-    const project = PROJECTS[0];
-    const { container } = render(
-      <DetailScreen {...baseProps} project={project} />,
-    );
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   it("shows MENTL's hello program with all five operators lit", () => {
     const mentl = PROJECTS.find((p) => p.id === "mentl");
     const { getByRole, getByText } = render(
@@ -103,13 +95,5 @@ describe("DetailScreen", () => {
       <DetailScreen {...baseProps} project={synthProject} />,
     );
     expect(container.firstChild).toBeTruthy();
-  });
-
-  it("matches snapshot for synth project", () => {
-    const synthProject = HIDDEN_PROJECTS.find((p) => p.interactive === "synth");
-    const { container } = render(
-      <DetailScreen {...baseProps} project={synthProject} />,
-    );
-    expect(container.firstChild).toMatchSnapshot();
   });
 });

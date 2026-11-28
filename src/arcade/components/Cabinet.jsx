@@ -243,7 +243,7 @@ export default function Cabinet({
               letterSpacing: "var(--track-ui)",
             }}
           >
-            SALT LAKE CITY {"\u00b7"} EST. 2018
+            SALT LAKE CITY {"\u00b7"} EST. 2023
           </div>
         </div>
         <div

@@ -182,11 +182,11 @@ e2e/                       the Playwright specs
 
 ## Deploy
 
-GitHub Pages. A push to `main` deploys through `.github/workflows/deploy.yml`
-after lint, typecheck and the unit tests pass, and the same workflow runs
-every night at 09:17 UTC, so the cards never drift more than a day behind a
-project's README. Projects that deploy from their own repositories are served
-at `ampactor.dev/<repo>/` by GitHub Pages under the organization's custom
+GitHub Pages. A push to `main` builds and deploys through
+`.github/workflows/deploy.yml`, and the same workflow runs every night at
+09:17 UTC, so the cards never drift more than a day behind a project's
+README. Projects that deploy from their own repositories are served at
+`ampactor.dev/<repo>/` by GitHub Pages under the organization's custom
 domain.
 
 ## Testing

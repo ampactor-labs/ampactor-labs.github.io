@@ -36,7 +36,7 @@
         "Client and contract work under NDA: blockchain infrastructure and full-stack product work, including deployment, debugging and ongoing support.",
         "Built and deployed TokenSafe, a Node/TypeScript API that scores Solana tokens from on-chain data and prices each check at $0.02 through x402 micropayments, and Scry, its React web UI and Telegram bot. Deployed with Docker, with Prometheus metrics and structured logs.",
         "Built Perennials, an offline-first React/TypeScript app backed by a Node/PostgreSQL service that searches about 8,800 plants by growing conditions; every search is a shareable URL.",
-        "Develop and maintain the projects at ampactor.dev, including a custom programming language aimed toward real-time processing that compiles to WebAssembly, a Rust DSP framework running in desktop plugins and a Cortex-M7 guitar pedal, a SIMD sort published on crates.io, and a few browser apps and games.",
+        "Develop and maintain the projects at ampactor.dev, including a custom programming language aimed toward real-time processing that compiles to WebAssembly, a Rust DSP framework running in desktop plugins and a Cortex-M7 guitar pedal, a SIMD sort published on crates.io, and a few browser apps and games."
       ]
     },
     {

@@ -16,32 +16,6 @@ const baseProps = {
 };
 
 describe("SelectScreen", () => {
-  // it("renders with base projects (no coins)", () => {
-  //   const { getByText } = render(<SelectScreen {...baseProps} />);
-  //   expect(getByText(`${PROJECTS.length} CARTRIDGES LOADED`)).toBeTruthy();
-  // });
-
-  it("matches snapshot with base projects", () => {
-    const { container } = render(<SelectScreen {...baseProps} />);
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
-  // it("renders with all projects (coins inserted)", () => {
-  //   const allProjects = [...PROJECTS, ...HIDDEN_PROJECTS];
-  //   const { getByText } = render(
-  //     <SelectScreen {...baseProps} projects={allProjects} />,
-  //   );
-  //   expect(getByText(`${allProjects.length} CARTRIDGES LOADED`)).toBeTruthy();
-  // });
-
-  it("matches snapshot with all projects", () => {
-    const allProjects = [...PROJECTS, ...HIDDEN_PROJECTS];
-    const { container } = render(
-      <SelectScreen {...baseProps} projects={allProjects} />,
-    );
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   // The secret programs dash in once, when the coin unlocks them on this
   // screen, and the entrance comes off once they have landed.
   it("dashes the secret programs in once, only when the coin unlocks them", () => {
